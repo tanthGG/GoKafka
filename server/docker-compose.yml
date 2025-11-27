@@ -1,0 +1,16 @@
+version: '3.9'
+services:
+
+  zookeeper:
+    image: zookeeper
+    container_name: zookeeper
+    volumes:
+      -./zookeeper:/data
+
+  kafka:
+    image: bitnami/kafka
+    container_name: kafka
+    ports:
+      - 9092:9092
+    volumes:
+      -./kafka:/bitnami/kafka/data
